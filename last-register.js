@@ -21,7 +21,7 @@ function mount(root,config,options){
  const button=(label,fn)=>{const b=node("button","lr-button",label);b.type="button";b.onclick=fn;return b;};
  const content=node("div","lr-content"),letter=node("div","lr-letter");
  letter.append(node("h3","","An die beiden letzten Leser"));
- ["Drei Leser hat dieses Buch gekannt. Einer gehört der Vergangenheit an, zwei schreiben seine Geschichte weiter.","Alles, was ich euch hinterlassen habe, findet seinen Platz in diesen beiden Registern.","Die Nummer weist zur ersten Letter, die Gruppe zur zweiten. So wechselt von einem Fundstück zum nächsten, wie auch die Leser dieses Buches einander ablösten.","Den Vorrang hat, wessen Entlehnung zuerst endete.","Was der eine beginnt, soll der andere vollenden.","Denn manche Geschichten enden nicht mit der letzten Seite eines Buches."].forEach(t=>letter.append(node("p","",t)));
+ ["Drei Leser hat dieses Buch gekannt. Einer gehört der Vergangenheit an, zwei schreiben seine Geschichte weiter. Was der eine beginnt, soll der andere vollenden.","Alles, was ich euch hinterlassen habe, findet seinen Platz in diesem Register.","Denn manche Geschichten enden nicht mit der letzten Seite eines Buches."].forEach(t=>letter.append(node("p","",t)));
  letter.append(node("p","lr-signature","J. M."));
  const grid=node("div","lr-grid"),rows=[];
  let draft=null;try{draft=JSON.parse(localStorage.getItem(options.storageKey)||"null");}catch{}
