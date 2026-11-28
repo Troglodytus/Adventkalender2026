@@ -59,7 +59,7 @@ function mount(root,config,options){
   const gift=node("section","lr-gift");
   const img=node("img","lr-gift-photo");img.src="./sunset2026.jpg";img.alt="Eine gemeinsame Erinnerung";
   const message=node("div","lr-gift-message");
-  message.append(node("h3","","Gutschein für eine Reise nach London."),node("p","","Zeit, dass wir das nachholen und die schlechten Erinnerungen von der letzten Beinahe-Reise in gute Erinnerungen umwandeln."),node("p","lr-gift-love","Ich liebe dich"));
+  message.append(node("h3","","Gutschein für eine Reise nach London."),node("p","","Zeit, dass wir das nachholen und die schlechten Erinnerungen von der letzten Beinahe-Reise in gute Erinnerungen umwandeln."),node("p","lr-gift-love","Frohe Weihnachten, ich liebe dich"));
   gift.append(img,message);root.append(gift);
   if(!options.completed)gift.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"nearest"});
  }
