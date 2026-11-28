@@ -29,11 +29,10 @@ function mount(root,config,options){
  });
  const button=node("button","co-submit","Antwort überprüfen");button.type="submit";
  const feedback=node("p","co-feedback");feedback.setAttribute("role","status");feedback.setAttribute("aria-live","polite");
- const result=node("div","co-result");result.append(node("span","co-result-label","GEFUNDENER TITEL"),node("strong","",config.choices[config.correctIndex]));
- form.append(answers,button,feedback,result);root.append(stack,form);
+ form.append(answers,button,feedback);root.append(stack,form);
  function paint(){
   radios.forEach(({label,radio},i)=>{radio.checked=selected===i;radio.disabled=solved;label.classList.toggle("co-selected",selected===i);label.classList.toggle("co-right",solved&&i===config.correctIndex);});
-  button.disabled=selected===null||solved;result.hidden=!solved;form.classList.toggle("co-correct",solved);
+  button.disabled=selected===null||solved;form.classList.toggle("co-correct",solved);
  }
  form.addEventListener("submit",e=>{e.preventDefault();if(selected===null||solved)return;
   solved=evaluate(config,selected);

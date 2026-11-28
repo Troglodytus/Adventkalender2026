@@ -78,10 +78,9 @@ function mount(root,config,options){
  }
  pieces.forEach((_,i)=>makeFurniture(i));
  const status=node("p","sp-status");status.setAttribute("role","status");status.setAttribute("aria-live","polite");
- const result=node("div","sp-result");result.append(node("span","sp-label","LÖSUNGSWORT"),node("strong","",config.fragment));
  const reset=node("button","sp-reset","Neu beginnen");reset.type="button";
- frame.append(svg);root.append(hint,frame,status,result,reset);
- function paint(){items.forEach((g,i)=>{const {x,y}=model.location(i,state);g.setAttribute("transform","translate("+x*cell+" "+y*cell+")");g.setAttribute("aria-disabled",String(done));g.classList.toggle("sp-inactive",done);});frame.classList.toggle("sp-solved",done);result.hidden=!done;status.textContent=done?"Mendel hat den Ausgang erreicht.":"Ziehe die Möbel in ihrer jeweiligen Längsrichtung.";}
+ frame.append(svg);root.append(hint,frame,status,reset);
+ function paint(){items.forEach((g,i)=>{const {x,y}=model.location(i,state);g.setAttribute("transform","translate("+x*cell+" "+y*cell+")");g.setAttribute("aria-disabled",String(done));g.classList.toggle("sp-inactive",done);});frame.classList.toggle("sp-solved",done);status.textContent=done?"Mendel hat den Ausgang erreicht.":"Ziehe die Möbel in ihrer jeweiligen Längsrichtung.";}
  function move(i,v){state[i]=v;model.occupancy(state);done=model.won(state);paint();if(done&&!reported){reported=true;options.onSolved();}}
  function point(ev){const m=svg.getScreenCTM();if(!m)return null;const p=svg.createSVGPoint();p.x=ev.clientX;p.y=ev.clientY;return p.matrixTransform(m.inverse());}
  function begin(ev,i,g){if(done||drag||(ev.pointerType==="mouse"&&ev.button!==0))return;const p=point(ev);if(!p)return;ev.preventDefault();const axis=pieces[i].axis;drag={i,g,id:ev.pointerId,start:p[axis],value:state[i],...model.bounds(state,i)};g.classList.add("sp-dragging");svg.setPointerCapture(ev.pointerId);}

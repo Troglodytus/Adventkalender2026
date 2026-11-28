@@ -11,7 +11,6 @@ function mount(root,config,options){
  const board=node("div","df-board");
  const status=node("p","df-status");status.setAttribute("role","status");status.setAttribute("aria-live","polite");
  const feedback=node("p","df-feedback");feedback.setAttribute("role","status");
- const result=node("div","df-result");result.append(node("span","df-label","LÖSUNGSWORT"),node("strong","",config.fragment));
  const reset=node("button","df-reset","Neu beginnen");reset.type="button";
  let found=new Set(options.completed?config.spots.map((_,i)=>i):[]),reported=!!options.completed,timeout=null;
  const panels=config.images.map((src,i)=>{
@@ -43,10 +42,10 @@ function mount(root,config,options){
    overlay.replaceChildren();
    found.forEach(i=>{const p=region(config.spots[i],index),mark=node("span","df-mark");mark.style.left=p.x+"%";mark.style.top=p.y+"%";mark.style.width=2*p.rx+"%";mark.style.height=2*p.ry+"%";overlay.append(mark);});
   });
-  const done=found.size===config.spots.length;board.classList.toggle("df-solved",done);status.textContent=found.size+" / "+config.spots.length+" Unterschiede gefunden";result.hidden=!done;
+  const done=found.size===config.spots.length;board.classList.toggle("df-solved",done);status.textContent=found.size+" / "+config.spots.length+" Unterschiede gefunden";
  }
  reset.onclick=()=>{found.clear();flash("");paint();};
- root.append(hint,board,status,feedback,result,reset);paint();
+ root.append(hint,board,status,feedback,reset);paint();
  return ()=>{clearTimeout(timeout);root.replaceChildren();};
 }
 window.MendelDifferences={mount,hit};

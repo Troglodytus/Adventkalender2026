@@ -65,6 +65,7 @@ function mount(root,config,options){
  const correct=entries.map(w=>w.keys.every((k,i)=>fields.get(k).input.value===w.answer[i]));
  const filled=entries.map(w=>w.keys.every(k=>fields.get(k).input.value));
  done=correct.every(Boolean);
+ result.hidden=done;
  for(const [k,{tile,input}] of fields){
  const c=cells.get(k);
  tile.classList.toggle("cw-active",!done&&c.words.includes(active));tile.classList.toggle("cw-good",c.words.some(w=>correct[w]));tile.classList.toggle("cw-wrong",!!input.value&&input.value!==c.letter&&c.words.some(w=>filled[w]&&!correct[w]));

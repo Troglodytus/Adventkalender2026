@@ -57,6 +57,7 @@ function mount(root, config, options) {
   root.append(hint,progressHead,progress,grid,feedback,result,completion,reset);
   function paint(){
     const total=Object.keys(pairs).length,done=total===config.books.length;
+    result.hidden=done;
     count.textContent=total+" / "+config.books.length;
     progress.setAttribute("aria-valuenow",String(total));bar.style.width=(total/config.books.length*100)+"%";
     bookCards.forEach((card,i)=>{

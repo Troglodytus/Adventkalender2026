@@ -143,13 +143,13 @@ window.MENDEL = {
       page: "10",
       answer: "EREN",
       solution: "Ein Name aus einer anderen Welt.",
-      fragment: "HISTORIE"
+      fragment: "HISTORIA"
     },
     7: {
       title: "„Ich zeig dich an!“ – Mendel",
       page: "11",
       answer: "NEUE FREIE PRESSE",
-      solution: "AUTISM",
+      solution: "",
       fragment: "ZEITUNG"
     },
     8: {
@@ -177,7 +177,7 @@ window.MENDEL = {
       image: "./assets/day10-brille.svg",
       imageAlt: "Antike Brille mit winzigen Lettern. Non omnia oculis patent.",
       answer: "4348",
-      solution: "MENDEL",
+      solution: "",
       fragment: "OBJEKTIV"
     },
     11: {

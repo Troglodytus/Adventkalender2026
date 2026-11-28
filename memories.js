@@ -8,7 +8,6 @@ function mount(root,config,options){
  const node=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
  const hint=node("p","mm-hint","Erkennst du die Orte dieser Erinnerungen?");
  const album=node("div","mm-album"),status=node("p","mm-status");status.setAttribute("role","status");status.setAttribute("aria-live","polite");
- const result=node("div","mm-result");result.append(node("span","mm-label","LÖSUNGSWORT"),node("strong","",config.fragment));
  const reset=node("button","mm-reset","Neu beginnen");reset.type="button";
  let reported=!!options.completed;
  const rows=config.pictures.map((p,i)=>{
@@ -26,11 +25,11 @@ function mount(root,config,options){
  });
  function paint(){const count=rows.filter(r=>r.correct).length,done=count===rows.length;
   rows.forEach(r=>{r.row.classList.toggle("mm-correct",r.correct);r.input.readOnly=r.correct;r.check.disabled=r.correct;r.check.textContent=r.correct?"✓":"Prüfen";if(r.correct){r.row.classList.remove("mm-wrong");r.input.removeAttribute("aria-invalid");r.feedback.textContent="Richtig.";}});
-  album.classList.toggle("mm-solved",done);status.textContent=count+" / "+rows.length+" Orte erkannt";result.hidden=!done;
+  album.classList.toggle("mm-solved",done);status.textContent=count+" / "+rows.length+" Orte erkannt";
   if(done&&!reported){reported=true;options.onSolved();}
  }
  reset.onclick=()=>{rows.forEach(r=>{r.correct=false;r.input.value="";r.row.classList.remove("mm-wrong");r.input.removeAttribute("aria-invalid");r.feedback.textContent="";});paint();};
- root.append(hint,album,status,result,reset);paint();return ()=>root.replaceChildren();
+ root.append(hint,album,status,reset);paint();return ()=>root.replaceChildren();
 }
 window.MendelMemories={mount,matches};
 })();

@@ -92,8 +92,7 @@ function mount(root,config,options){
  const guide=node("p","gl-guide","Ziehen oder Scherbe und Ziel antippen · Drehen mit den Tasten unten (oder R)");
  const status=node("p","gl-status");status.setAttribute("role","status");status.setAttribute("aria-live","polite");
  const feedback=node("p","gl-feedback");feedback.setAttribute("role","status");
- const result=node("div","gl-result");result.append(node("span","gl-fragment-label","LÖSUNGSWORT"),node("strong","",config.words.join(" ")));result.hidden=true;
- frame.append(svg);root.append(hint,frame,guide,controls,status,feedback,result,reset);
+ frame.append(svg);root.append(hint,frame,guide,controls,status,feedback,reset);
  let selected=null,drag=null,reported=!!options.completed,finished=false;
  const order=[11,2,14,7,9,0,13,5,3,15,6,8,12,4,10,1];
  const rotations=[90,270,180,90,270,90,180,270,90,180,270,90,180,270,90,180];
@@ -116,7 +115,7 @@ function mount(root,config,options){
    if(p.fixed)count++;else if(!drag||drag.p!==p)drawPiece(p);
   }
   finished=count===16;rotateLeft.disabled=rotateRight.disabled=!selected||selected.fixed||finished;
-  status.textContent=count+" / 16 Scherben eingesetzt";result.hidden=!finished;frame.classList.toggle("gl-done",finished);
+  status.textContent=count+" / 16 Scherben eingesetzt";frame.classList.toggle("gl-done",finished);
   if(finished){feedback.textContent="Mendels Brille ist wieder vollständig.";if(!reported){reported=true;options.onSolved();}}
  }
  function select(p){if(p.fixed)return;selected=p;feedback.textContent="";paint();}

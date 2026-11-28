@@ -213,7 +213,9 @@
     showDailyFragment();
     dialog.classList.toggle("dkt-full", !!puzzle?.dkt);
     $("answer-form").hidden = !puzzle?.answer || !!puzzle?.chess || !!puzzle?.magnet || !!puzzle?.catalog || !!puzzle?.geography || !!puzzle?.crossword || !!puzzle?.protocol || !!puzzle?.correspondence || !!puzzle?.glasses || !!puzzle?.piano || !!puzzle?.slider || !!puzzle?.differences || !!puzzle?.memories || !!puzzle?.dkt || !!puzzle?.lastRegister;
-    $("solution").hidden = true;
+    // The puzzle itself shows its answer; only the new fragment is a reward.
+    const reminder = $("daily-fragment").querySelector(".daily-fragment-note");
+    if (reminder) reminder.textContent = "Bewahre das Fragment gut auf";
     $("feedback").textContent = "";
     $("feedback").classList.remove("success");
 
@@ -228,10 +230,6 @@
           progress[day] = normalize(puzzle.answer);
           saveProgress();
           showDailyFragment();
-          if (puzzle.magnet || puzzle.catalog || puzzle.geography || puzzle.crossword || puzzle.protocol || puzzle.correspondence || puzzle.glasses || puzzle.piano || puzzle.slider || puzzle.differences || puzzle.memories || puzzle.dkt || puzzle.lastRegister) { render(); return; }
-          $("solution-word").textContent = puzzle.answer;
-          $("solution-text").textContent = puzzle.solution;
-          $("solution").hidden = false;
           render();
         }
       };
@@ -303,13 +301,7 @@
             b.readOnly = true;
           });
 
-          $("solution-word").textContent = puzzle.answer;
-          $("solution-text").textContent =
-            puzzle.solution || "Ein weiterer Eintrag ist gefunden.";
-
           showDailyFragment();
-
-          $("solution").hidden = false;
           render();
         }
       }
