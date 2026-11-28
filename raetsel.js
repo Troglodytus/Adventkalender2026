@@ -2,6 +2,7 @@ window.MENDEL = {
   year: 2026,
   timeZone: "Europe/Vienna",
   developerEnabled: true,
+  developerDefault: false,
 
   libraryCard: {
     bookNumber: "1929-022",

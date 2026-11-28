@@ -36,7 +36,7 @@
 
   const dayKey = (day) => `${config.year}-12-${pad(day)}`;
 
-  let dev = Boolean(config.developerEnabled);
+  let dev = Boolean(config.developerEnabled && config.developerDefault);
   let active = null;
   let lastButton = null;
   let stopInteractive = null;
@@ -414,13 +414,61 @@
     active = null;
   });
 
+  const devToggle = $("dev-toggle");
+  const devLogin = $("dev-login");
+  const devPassword = $("dev-password");
+  const devError = $("dev-login-error");
   $("dev-control").hidden = !config.developerEnabled;
-  $("dev-toggle").checked = dev;
+  devToggle.checked = dev;
 
-  $("dev-toggle").addEventListener("change", (e) => {
-    dev = Boolean(config.developerEnabled && e.target.checked);
+  function setDeveloperMode(enabled) {
+    dev = Boolean(config.developerEnabled && enabled);
+    devToggle.checked = dev;
     progress = readProgress();
     render();
+  }
+
+  devToggle.addEventListener("change", () => {
+    if (!devToggle.checked) {
+      setDeveloperMode(false);
+      return;
+    }
+    // Do not open any future doors before the explicit password check.
+    devToggle.checked = dev;
+    if (!config.developerEnabled || dev) return;
+    devPassword.value = "";
+    devError.textContent = "";
+    devPassword.removeAttribute("aria-invalid");
+    devLogin.showModal();
+    devPassword.focus();
+  });
+
+  $("dev-login-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    // Deliberately only an anti-spoiler barrier, not authentication.
+    if (devPassword.value !== "12345") {
+      devError.textContent = "Falsches Passwort.";
+      devPassword.setAttribute("aria-invalid", "true");
+      devPassword.select();
+      return;
+    }
+    setDeveloperMode(true);
+    devLogin.close();
+  });
+  devPassword.addEventListener("input", () => {
+    devError.textContent = "";
+    devPassword.removeAttribute("aria-invalid");
+  });
+  $("dev-login-cancel").addEventListener("click", () => devLogin.close());
+  devLogin.addEventListener("click", (e) => {
+    if (e.target === devLogin) devLogin.close();
+  });
+  devLogin.addEventListener("close", () => {
+    devPassword.value = "";
+    devError.textContent = "";
+    devPassword.removeAttribute("aria-invalid");
+    devToggle.checked = dev;
+    devToggle.focus();
   });
 
   $("reset").addEventListener("click", () => {

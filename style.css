@@ -1025,3 +1025,15 @@ dialog::backdrop{
 .lr-button:disabled{opacity:.7;cursor:default}
 @media(max-width:620px){.lr-gift{grid-template-columns:1fr}.lr-gift-message{text-align:center}}
 @media(prefers-reduced-motion:reduce){.lr-gift{animation:none}}
+
+/* Small anti-spoiler gate for the optional developer mode. */
+#dev-login{width:min(88vw,320px);box-sizing:border-box}
+.dev-login-inner{padding:18px;border:1px solid var(--line);display:grid;gap:10px;text-align:left}
+.dev-login-inner h2{font:700 1.25rem Georgia,serif;color:#18372f;margin:0 0 5px}
+.dev-login-inner label{font:.83rem Georgia,serif;color:#79643c}
+#dev-password{width:100%;box-sizing:border-box;background:#fff9ed;color:#514636;border:1px solid #bba47b;border-radius:3px;padding:10px;font-size:16px}
+#dev-password[aria-invalid=true]{border-color:#963d34}
+#dev-login-error{min-height:1em;margin:0;color:#963d34;font:.78rem system-ui,sans-serif}
+.dev-login-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.dev-login-actions button{border:1px solid #bba47b;border-radius:3px;background:#f4e8cc;color:#514636;padding:9px 12px;font:.8rem system-ui,sans-serif;cursor:pointer}
+.dev-login-actions button[type=submit]{background:#315746;color:#fff9e6;border-color:#244737}

@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#18372f">
   <meta name="robots" content="noindex,nofollow">
   <title>Mendelkalender 2026</title>
-  <link rel="stylesheet" href="./style.css?v=20">
-  <script src="./raetsel.js?v=27" defer></script>
+  <link rel="stylesheet" href="./style.css?v=21">
+  <script src="./raetsel.js?v=28" defer></script>
   <script src="./chess.js?v=1" defer></script>
   <script src="./magnet.js?v=2" defer></script>
   <script src="./catalog.js?v=3" defer></script>
@@ -24,7 +24,7 @@
   <script src="./dkt-data.js?v=1" defer></script>
   <script src="./dkt.js?v=1" defer></script>
   <script src="./last-register.js?v=4" defer></script>
-  <script src="./app.js?v=20" defer></script>
+  <script src="./app.js?v=21" defer></script>
 </head>
 <body>
   <main class="book">
@@ -126,6 +126,19 @@
 
       <button id="back" class="back">Zurück zur Bibliothek</button>
     </div>
+  </dialog>
+
+  <dialog id="dev-login" aria-labelledby="dev-login-title">
+    <form id="dev-login-form" class="dev-login-inner">
+      <h2 id="dev-login-title">Developer-Modus</h2>
+      <label for="dev-password">Passwort</label>
+      <input id="dev-password" type="password" inputmode="numeric" autocomplete="off" required autofocus>
+      <p id="dev-login-error" role="status" aria-live="polite"></p>
+      <div class="dev-login-actions">
+        <button id="dev-login-cancel" type="button">Abbrechen</button>
+        <button type="submit">Aktivieren</button>
+      </div>
+    </form>
   </dialog>
 
   <noscript>Bitte aktiviere JavaScript, um die Rätsel zu öffnen.</noscript>
