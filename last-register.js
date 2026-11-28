@@ -52,15 +52,20 @@ function mount(root,config,options){
  }
  function check(){if(!model.verify(values(),finalInput.value)){feedback.textContent="Das Register ist noch nicht vollständig oder die letzte Nachricht stimmt nicht.";return;}save();options.onSolved();reveal();}
  function reveal(){
-  const target=model.expected.slice(-6),city=target.charAt(0)+target.slice(1).toLowerCase(),year=config.year+1;
-  const paper=node("div","lr-reveal");paper.append(node("p","eyebrow","24. Dezember "+config.year),node("p","lr-reveal-intro","Das letzte Kapitel ist noch nicht geschrieben."),node("h2","lr-destination",city+" "+year),node("p","lr-two","Für uns zwei."));
-  const art=node("div","lr-art");art.setAttribute("aria-hidden","true");art.innerHTML='<svg viewBox="0 0 640 180" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lrsky" x2="0" y2="1"><stop stop-color="#ead3a5"/><stop offset="1" stop-color="#f8ebce"/></linearGradient></defs><rect width="640" height="180" fill="url(#lrsky)"/><circle cx="465" cy="50" r="32" fill="#d2a96a" opacity=".65"/><path d="M0 128H640V180H0Z" fill="#7e9690"/><path d="M0 145Q100 135 200 146T400 146T640 144M0 163Q120 153 240 162T480 162T640 160" fill="none" stroke="#dacdab" stroke-width="2" opacity=".7"/><g fill="#4a5144"><path d="M12 128V84H32V70H49V128H63V92H93V77H111V128H124V94H150V128H165V82H180V65H199V128H211V97H241V128H254V78H280V128H291V60H304V128H318V70H342V128H353V93H373V128H386V80H412V128H430V88H454V128H468V78H494V128H509V93H536V128H548V75H566V128H582V88H612V128H640V140H0Z"/><path d="M288 65V40H294L297 13L301 40H307V65Z"/><path d="M286 65H309V128H286Z"/></g><circle cx="297.5" cy="78" r="8" fill="#efdbab"/><path d="M298 72V78L303 81" fill="none" stroke="#514636" stroke-width="1.5"/><path d="M50 136H590M80 137Q120 104 160 137M160 137Q200 104 240 137M240 137Q280 104 320 137M320 137Q360 104 400 137M400 137Q440 104 480 137M480 137Q520 104 560 137" fill="none" stroke="#5d6252" stroke-width="4"/></svg>';paper.append(art);
-  const tickets=node("div","lr-tickets");model.registers.forEach((r,i)=>{const ticket=node("div","lr-ticket");ticket.append(node("span","eyebrow","PASSAGIER "+(i===0?"I":"II")),node("strong","",r.reader),node("p","","WIEN – "+target),node("strong","",String(year)));tickets.append(ticket);});
-  paper.append(tickets,node("p","lr-quote","Denn Erinnerung verbindet und zwiefach jede Erinnerung in Liebe."));root.replaceChildren(paper);
+  if(root.querySelector(".lr-gift"))return;
+  rows.forEach(r=>[r.reader,r.group,...r.words.map(w=>w.field)].forEach(f=>f.readOnly=true));
+  finalInput.readOnly=true;verifyBtn.disabled=true;verifyBtn.textContent="Register abgeschlossen";
+  feedback.textContent="Richtig.";feedback.classList.add("lr-success");
+  const gift=node("section","lr-gift");
+  const img=node("img","lr-gift-photo");img.src="./sunset2026.jpg";img.alt="Eine gemeinsame Erinnerung";
+  const message=node("div","lr-gift-message");
+  message.append(node("h3","","Gutschein für eine Reise nach London."),node("p","","Zeit, dass wir das nachholen und die schlechten Erinnerungen von der letzten Beinahe-Reise in gute Erinnerungen umwandeln."),node("p","lr-gift-love","Ich liebe dich"));
+  gift.append(img,message);root.append(gift);
+  if(!options.completed)gift.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"nearest"});
  }
  rows.forEach(r=>[r.reader,r.group,...r.words.map(w=>w.field)].forEach(f=>f.addEventListener("input",paint)));
  finalInput.addEventListener("input",()=>{feedback.textContent="";save();});finalInput.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();check();}});
- if(options.completed)reveal();else paint();
+ paint();if(options.completed)reveal();
  return ()=>root.replaceChildren();
 }
 window.MendelLastRegister={mount,makeModel};
