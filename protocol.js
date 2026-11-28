@@ -41,7 +41,7 @@ function mount(root, sections, options){
  const count=node("p","pr-count"),feedback=node("p","pr-feedback");feedback.setAttribute("role","status");feedback.setAttribute("aria-live","polite");
  const submit=node("button","pr-submit","Protokoll überprüfen");submit.type="submit";
  const reset=node("button","pr-reset","Neu beginnen");reset.type="button";
- const fragment=node("div","pr-fragment");fragment.append(node("span","pr-fragment-label","FRAGMENT"),node("strong","","IRRTUM"));
+ const fragment=node("div","pr-fragment");fragment.append(node("span","pr-fragment-label","LÖSUNGSWORT"),node("strong","","IRRTUM"));
  fragment.hidden=!complete;
  const footer=node("div","pr-footer");footer.append(count,submit,feedback,fragment,reset);form.append(footer);sheet.append(form);root.append(sheet);
  function clearFeedback(){sheet.classList.remove("pr-incorrect","pr-correct");feedback.textContent="";fragment.hidden=true;}

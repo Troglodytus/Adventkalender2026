@@ -6,24 +6,25 @@
   <meta name="theme-color" content="#18372f">
   <meta name="robots" content="noindex,nofollow">
   <title>Mendelkalender 2026</title>
-  <link rel="stylesheet" href="./style.css?v=18">
-  <script src="./raetsel.js?v=25" defer></script>
+  <link rel="stylesheet" href="./style.css?v=19">
+  <script src="./raetsel.js?v=26" defer></script>
   <script src="./chess.js?v=1" defer></script>
   <script src="./magnet.js?v=2" defer></script>
-  <script src="./catalog.js?v=1" defer></script>
+  <script src="./catalog.js?v=2" defer></script>
   <script src="./world-data.js?v=1" defer></script>
   <script src="./geography.js?v=3" defer></script>
-  <script src="./crossword.js?v=1" defer></script>
-  <script src="./protocol.js?v=1" defer></script>
+  <script src="./crossword.js?v=2" defer></script>
+  <script src="./protocol.js?v=2" defer></script>
   <script src="./correspondence.js?v=1" defer></script>
-  <script src="./glasses.js?v=1" defer></script>
-  <script src="./piano.js?v=1" defer></script>
-  <script src="./slider-puzzle.js?v=1" defer></script>
-  <script src="./differences.js?v=1" defer></script>
-  <script src="./memories.js?v=1" defer></script>
+  <script src="./glasses.js?v=2" defer></script>
+  <script src="./piano.js?v=2" defer></script>
+  <script src="./slider-puzzle.js?v=2" defer></script>
+  <script src="./differences.js?v=2" defer></script>
+  <script src="./memories.js?v=2" defer></script>
   <script src="./dkt-data.js?v=1" defer></script>
   <script src="./dkt.js?v=1" defer></script>
-  <script src="./app.js?v=18" defer></script>
+  <script src="./last-register.js?v=1" defer></script>
+  <script src="./app.js?v=19" defer></script>
 </head>
 <body>
   <main class="book">
@@ -107,19 +108,26 @@
       <section id="slider-puzzle" hidden aria-label="Verschiebungsrätsel"></section>
       <section id="differences-puzzle" hidden aria-label="Bilderrätsel"></section>
       <section id="memories-puzzle" hidden aria-label="Orte der Erinnerung"></section>
+      <p id="dkt-fragment" class="dkt-fragment" hidden></p>
       <section id="dkt-puzzle" hidden aria-label="KaffeeDKT"></section>
+      <section id="last-register-puzzle" hidden aria-label="Mendels letztes Register"></section>
 
       <form id="answer-form" novalidate>
-        <label id="answer-label" class="answer-label">Fragment</label>
+        <label id="answer-label" class="answer-label">Lösungswort</label>
         <div id="letters" class="letters" role="group" aria-labelledby="answer-label"></div>
         <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
       </form>
 
       <section id="solution" class="solution" hidden>
-        <p class="eyebrow">Eintrag gefunden</p>
+        <p class="eyebrow">Lösungswort</p>
         <p id="solution-word" class="solution-word"></p>
         <p id="solution-text"></p>
-        <p id="solution-fragment" class="fragment-note" hidden></p>
+      </section>
+
+      <section id="daily-fragment" class="daily-fragment" hidden aria-live="polite">
+        <p class="eyebrow">Fragment</p>
+        <p id="daily-fragment-word"></p>
+        <p class="daily-fragment-note">Bewahre dieses Fragment für den 24. Dezember auf.</p>
       </section>
 
       <button id="back" class="back">Zurück zur Bibliothek</button>

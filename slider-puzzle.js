@@ -78,7 +78,7 @@ function mount(root,config,options){
  }
  pieces.forEach((_,i)=>makeFurniture(i));
  const status=node("p","sp-status");status.setAttribute("role","status");status.setAttribute("aria-live","polite");
- const result=node("div","sp-result");result.append(node("span","sp-label","FRAGMENT"),node("strong","",config.fragment));
+ const result=node("div","sp-result");result.append(node("span","sp-label","LÖSUNGSWORT"),node("strong","",config.fragment));
  const reset=node("button","sp-reset","Neu beginnen");reset.type="button";
  frame.append(svg);root.append(hint,frame,status,result,reset);
  function paint(){items.forEach((g,i)=>{const {x,y}=model.location(i,state);g.setAttribute("transform","translate("+x*cell+" "+y*cell+")");g.setAttribute("aria-disabled",String(done));g.classList.toggle("sp-inactive",done);});frame.classList.toggle("sp-solved",done);result.hidden=!done;status.textContent=done?"Mendel hat den Ausgang erreicht.":"Ziehe die Möbel in ihrer jeweiligen Längsrichtung.";}

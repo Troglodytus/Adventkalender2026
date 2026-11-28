@@ -56,7 +56,7 @@ function mount(root,config,options){
  const button=node("button","cw-clue",w.number+". "+w.clue+" ("+w.answer.length+")");button.type="button";button.onclick=()=>{lastClicked=null;focus(w.keys.find(k=>!fields.get(k).input.value)||w.keys[0],w.id);};clueButtons.set(w.id,button);group.append(button);
  }clues.append(group);
  }
- const result=node("div","cw-result");result.append(node("p","cw-label","Fragment"));
+ const result=node("div","cw-result");result.append(node("p","cw-label","Lösungswort"));
  const strip=node("div","cw-strip"),boxes=config.extract.map((_,i)=>{const el=node("div","cw-fragment");el.append(node("span","cw-frag-index",String(i+1)),node("span","cw-frag-letter",""));strip.append(el);return el;});result.append(strip);
  const status=node("p","cw-status");status.setAttribute("role","status");status.setAttribute("aria-live","polite");
  const reset=node("button","cw-reset","Neu beginnen");reset.type="button";reset.onclick=()=>{fields.forEach(({input})=>{input.value="";input.readOnly=false;});active=0;lastClicked=null;paint();};

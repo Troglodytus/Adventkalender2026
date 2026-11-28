@@ -11,7 +11,7 @@ function mount(root,config,options){
  const board=node("div","df-board");
  const status=node("p","df-status");status.setAttribute("role","status");status.setAttribute("aria-live","polite");
  const feedback=node("p","df-feedback");feedback.setAttribute("role","status");
- const result=node("div","df-result");result.append(node("span","df-label","FRAGMENT"),node("strong","",config.fragment));
+ const result=node("div","df-result");result.append(node("span","df-label","LÖSUNGSWORT"),node("strong","",config.fragment));
  const reset=node("button","df-reset","Neu beginnen");reset.type="button";
  let found=new Set(options.completed?config.spots.map((_,i)=>i):[]),reported=!!options.completed,timeout=null;
  const panels=config.images.map((src,i)=>{

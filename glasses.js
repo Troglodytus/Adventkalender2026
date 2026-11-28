@@ -92,7 +92,7 @@ function mount(root,config,options){
  const guide=node("p","gl-guide","Ziehen oder Scherbe und Ziel antippen · Drehen mit den Tasten unten (oder R)");
  const status=node("p","gl-status");status.setAttribute("role","status");status.setAttribute("aria-live","polite");
  const feedback=node("p","gl-feedback");feedback.setAttribute("role","status");
- const result=node("div","gl-result");result.append(node("span","gl-fragment-label","FRAGMENT"),node("strong","",config.words.join(" ")));result.hidden=true;
+ const result=node("div","gl-result");result.append(node("span","gl-fragment-label","LÖSUNGSWORT"),node("strong","",config.words.join(" ")));result.hidden=true;
  frame.append(svg);root.append(hint,frame,guide,controls,status,feedback,result,reset);
  let selected=null,drag=null,reported=!!options.completed,finished=false;
  const order=[11,2,14,7,9,0,13,5,3,15,6,8,12,4,10,1];

@@ -48,8 +48,8 @@ function mount(root, config, options) {
   }
   const feedback=node("p","catalog-feedback");feedback.setAttribute("role","status");feedback.setAttribute("aria-live","polite");
   const result=node("div","catalog-result");
-  result.append(node("p","catalog-fragment-label","Fragment"));
-  const letters=node("div","catalog-letters");letters.setAttribute("aria-label","Lösungsfragment");
+  result.append(node("p","catalog-fragment-label","Lösungswort"));
+  const letters=node("div","catalog-letters");letters.setAttribute("aria-label","Lösungswort");
   const boxes=config.books.map(()=>node("span","catalog-letter"));letters.append(...boxes);result.append(letters);
   const completion=node("p","catalog-completion");completion.setAttribute("role","status");completion.setAttribute("aria-live","polite");
   const reset=button("catalog-reset");reset.textContent="Neu katalogisieren";

@@ -33,7 +33,7 @@ function mount(root,config,options){
  const reset=node("button","pi-reset","Neu beginnen");reset.type="button";
  const mute=node("button","pi-reset","Ton aus");mute.type="button";mute.setAttribute("aria-pressed","false");
  controls.append(start,reset,mute);
- const result=node("div","pi-result");result.append(node("span","pi-fragment-label","FRAGMENT"),node("strong","",config.fragment),node("p","pi-piece",config.piece));
+ const result=node("div","pi-result");result.append(node("span","pi-fragment-label","LÖSUNGSWORT"),node("strong","",config.fragment),node("p","pi-piece",config.piece));
  const help=node("p","pi-help","Die richtige Reihenfolge zählt, nicht das Tempo. Die Tasten leuchten beim Vorspielen auf.");
  root.append(hint,instrument,rounds,status,notes,controls,help,result);
  let round=options.completed?config.rounds.length:0,entered=[],phase=options.completed?"done":"idle",reported=!!options.completed,disposed=false,muted=false,audio=null,gain=null,serial=0;

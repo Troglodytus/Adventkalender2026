@@ -8,7 +8,7 @@ function mount(root,config,options){
  const node=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
  const hint=node("p","mm-hint","Erkennst du die Orte dieser Erinnerungen?");
  const album=node("div","mm-album"),status=node("p","mm-status");status.setAttribute("role","status");status.setAttribute("aria-live","polite");
- const result=node("div","mm-result");result.append(node("span","mm-label","FRAGMENT"),node("strong","",config.fragment));
+ const result=node("div","mm-result");result.append(node("span","mm-label","LÖSUNGSWORT"),node("strong","",config.fragment));
  const reset=node("button","mm-reset","Neu beginnen");reset.type="button";
  let reported=!!options.completed;
  const rows=config.pictures.map((p,i)=>{

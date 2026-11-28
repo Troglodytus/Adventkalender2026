@@ -157,16 +157,10 @@
           ? "Alle Bände stehen dir offen."
           : "Jeden Tag öffnet sich ein weiterer Band.";
 
-    const fragments = Array.from({ length: 24 }, (_, i) => i + 1)
-      .filter((d) => isOpen(d) && solved(d) && config.days[d]?.fragment)
-      .map((d) => config.days[d].fragment);
-
-    const finalReady = count === 24 && Boolean(config.finale);
-
-    $("register").hidden = !fragments.length && !finalReady;
-    $("fragments").replaceChildren(...fragments.map((f) => el("span", "", f)));
-    $("finale").hidden = !finalReady;
-    $("finale").textContent = finalReady ? config.finale : "";
+    // No automatic collection: each fragment is available only in its own day.
+    $("register").hidden = true;
+    $("fragments").replaceChildren();
+    $("finale").hidden = true;
 
     $("reset").hidden = !dev;
   }
@@ -208,28 +202,35 @@
     $("differences-puzzle").hidden = !puzzle?.differences;
     $("memories-puzzle").hidden = !puzzle?.memories;
     $("dkt-puzzle").hidden = !puzzle?.dkt;
+    $("last-register-puzzle").hidden = !puzzle?.lastRegister;
+    $("dkt-fragment").hidden = !puzzle?.dkt;
+    $("dkt-fragment").textContent = puzzle?.dkt ? "Fragment: " + puzzle.fragment.charAt(0) + puzzle.fragment.slice(1).toLowerCase() : "";
+    dialog.classList.toggle("last-register-wide", !!puzzle?.lastRegister);
+    function showDailyFragment() {
+      $("daily-fragment").hidden = !puzzle?.fragment || !!puzzle?.dkt || !solved(day);
+      $("daily-fragment-word").textContent = $("daily-fragment").hidden ? "" : puzzle.fragment;
+    }
+    showDailyFragment();
     dialog.classList.toggle("dkt-full", !!puzzle?.dkt);
-    $("answer-form").hidden = !puzzle?.answer || !!puzzle?.chess || !!puzzle?.magnet || !!puzzle?.catalog || !!puzzle?.geography || !!puzzle?.crossword || !!puzzle?.protocol || !!puzzle?.correspondence || !!puzzle?.glasses || !!puzzle?.piano || !!puzzle?.slider || !!puzzle?.differences || !!puzzle?.memories || !!puzzle?.dkt;
+    $("answer-form").hidden = !puzzle?.answer || !!puzzle?.chess || !!puzzle?.magnet || !!puzzle?.catalog || !!puzzle?.geography || !!puzzle?.crossword || !!puzzle?.protocol || !!puzzle?.correspondence || !!puzzle?.glasses || !!puzzle?.piano || !!puzzle?.slider || !!puzzle?.differences || !!puzzle?.memories || !!puzzle?.dkt || !!puzzle?.lastRegister;
     $("solution").hidden = true;
-    $("solution-fragment").hidden = true;
     $("feedback").textContent = "";
     $("feedback").classList.remove("success");
 
     letters.className = "letters";
     letters.replaceChildren();
 
-    if (puzzle?.chess || puzzle?.magnet || puzzle?.catalog || puzzle?.geography || puzzle?.crossword || puzzle?.protocol || puzzle?.correspondence || puzzle?.glasses || puzzle?.piano || puzzle?.slider || puzzle?.differences || puzzle?.memories || puzzle?.dkt) {
+    if (puzzle?.chess || puzzle?.magnet || puzzle?.catalog || puzzle?.geography || puzzle?.crossword || puzzle?.protocol || puzzle?.correspondence || puzzle?.glasses || puzzle?.piano || puzzle?.slider || puzzle?.differences || puzzle?.memories || puzzle?.dkt || puzzle?.lastRegister) {
       const options = {
         completed: solved(day),
         onSolved: () => {
           if (active !== day) return;
           progress[day] = normalize(puzzle.answer);
           saveProgress();
-          if (puzzle.magnet || puzzle.catalog || puzzle.geography || puzzle.crossword || puzzle.protocol || puzzle.correspondence || puzzle.glasses || puzzle.piano || puzzle.slider || puzzle.differences || puzzle.memories || puzzle.dkt) { render(); return; }
+          showDailyFragment();
+          if (puzzle.magnet || puzzle.catalog || puzzle.geography || puzzle.crossword || puzzle.protocol || puzzle.correspondence || puzzle.glasses || puzzle.piano || puzzle.slider || puzzle.differences || puzzle.memories || puzzle.dkt || puzzle.lastRegister) { render(); return; }
           $("solution-word").textContent = puzzle.answer;
           $("solution-text").textContent = puzzle.solution;
-          $("solution-fragment").hidden = !puzzle.fragment;
-          $("solution-fragment").textContent = puzzle.fragment ? "Fundstück: " + puzzle.fragment : "";
           $("solution").hidden = false;
           render();
         }
@@ -258,7 +259,9 @@
                             ? window.MendelDifferences.mount($("differences-puzzle"), puzzle.differences, options)
                             : puzzle.memories
                               ? window.MendelMemories.mount($("memories-puzzle"), puzzle.memories, options)
-                              : window.MendelDKT.mount($("dkt-puzzle"), window.MendelDKTData, {...options, storageKey: storageKey()+"-dkt"});
+                              : puzzle.dkt
+                                ? window.MendelDKT.mount($("dkt-puzzle"), window.MendelDKTData, {...options, storageKey: storageKey()+"-dkt"})
+                                : window.MendelLastRegister.mount($("last-register-puzzle"), config, {...options, storageKey: storageKey()+"-last-register"});
     } else if (puzzle?.answer) {
       const answer = normalize(puzzle.answer);
       const wordParts = String(puzzle.answer).trim().split(/\s+/).map(normalize).filter(Boolean);
@@ -304,10 +307,7 @@
           $("solution-text").textContent =
             puzzle.solution || "Ein weiterer Eintrag ist gefunden.";
 
-          $("solution-fragment").hidden = !puzzle.fragment;
-          $("solution-fragment").textContent = puzzle.fragment
-            ? `Fundstück: ${puzzle.fragment}`
-            : "";
+          showDailyFragment();
 
           $("solution").hidden = false;
           render();
@@ -416,7 +416,7 @@
 
   dialog.addEventListener("close", () => {
     if (stopInteractive) { stopInteractive(); stopInteractive = null; }
-    dialog.classList.remove("dkt-full");
+    dialog.classList.remove("dkt-full", "last-register-wide");
     const button = calendar.querySelector(`[data-day="${active}"]`) || lastButton;
     button?.focus();
     active = null;
@@ -434,6 +434,7 @@
   $("reset").addEventListener("click", () => {
     if (!dev || !confirm("Nur den Testfortschritt löschen?")) return;
     progress = {};
+    try { localStorage.removeItem(storageKey()+"-last-register"); } catch {}
     saveProgress();
     render();
   });

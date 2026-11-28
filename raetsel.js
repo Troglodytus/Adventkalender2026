@@ -13,9 +13,9 @@ window.MENDEL = {
     subtitle: "Eine Erzählung",
     illustrations: "–",
     loans: [
-      { reader: "BN117", group: "III", due: "30.11.1929" },
-      { reader: "0403", group: "II", due: "30.11.2026" },
-      { reader: "0304", group: "III", due: "24.12.2026" }
+      { reader: "BN116", group: "III", due: "30.11.1929" },
+      { reader: "DE004", group: "III", due: "30.11.2026" },
+      { reader: "NS003", group: "IV", due: "24.12.2026" }
     ]
   },
 
@@ -27,7 +27,7 @@ window.MENDEL = {
       page: "5",
       answer: "GLUCK",
       solution: "Gluck – der erste Name ist gefunden.",
-      fragment: null
+      fragment: "KLANG"
     },
 
     2: {
@@ -37,14 +37,14 @@ window.MENDEL = {
       imageAlt: "Das Ossuarium von Sedlec",
       answer: "SEDLEC",
       solution: "Sedlec – das Ossuarium ist erkannt.",
-      fragment: null
+      fragment: "GRABMAL"
     },
     3: {
       title: "Die Partie der Professoren",
       page: "7",
       answer: "G3",
       solution: "Die Zugfolge ist gefunden.",
-      fragment: null,
+      fragment: "QUEEN",
       chess: {
         fen: "r5k1/pR3pbp/2p2np1/3p4/P1PP4/B3rp2/3N1P2/1R1QKN1q w - - 0 1",
         line: ["f2e3","h1h4","f1g3","h4g3"],
@@ -56,7 +56,7 @@ window.MENDEL = {
       page: "8",
       answer: "MESMER",
       solution: "Die Nadeln haben das Geheimnis des Magnetiseurs enthüllt.",
-      fragment: null,
+      fragment: "RICHTUNG",
       magnet: true
     },
     5: {
@@ -64,7 +64,7 @@ window.MENDEL = {
       page: "9",
       answer: "ANTIQUAR",
       solution: "Der Katalog ist vollständig.",
-      fragment: null,
+      fragment: "BUCHHANDEL",
       catalog: {
         "books": [
           {
@@ -143,28 +143,28 @@ window.MENDEL = {
       page: "10",
       answer: "EREN",
       solution: "Ein Name aus einer anderen Welt.",
-      fragment: null
+      fragment: "HISTORIE"
     },
     7: {
       title: "„Ich zeig dich an!“ – Mendel",
       page: "11",
       answer: "NEUE FREIE PRESSE",
       solution: "AUTISM",
-      fragment: null
+      fragment: "ZEITUNG"
     },
     8: {
       title: "Nur einer ist er schuldig…",
       page: "12",
       answer: "TODSÜNDEN",
       solution: "TODSÜNDEN",
-      fragment: null
+      fragment: "FREVEL"
     },
     9: {
       title: "Finde Princeton University",
       page: "13",
       answer: "PRINCETON",
       solution: "Princeton University",
-      fragment: null,
+      fragment: "WISSENSCHAFT",
       geography: {
         latitude: 40.34285,
         longitude: -74.65682,
@@ -178,14 +178,14 @@ window.MENDEL = {
       imageAlt: "Antike Brille mit winzigen Lettern. Non omnia oculis patent.",
       answer: "4348",
       solution: "MENDEL",
-      fragment: null
+      fragment: "OBJEKTIV"
     },
     11: {
       title: "Die verlorenen Spuren",
       page: "15",
       answer: "SPUREN",
       solution: "Nicht jede Spur verweht.",
-      fragment: null,
+      fragment: "LESART",
       crossword: {
         "width": 9,
         "height": 14,
@@ -272,28 +272,28 @@ window.MENDEL = {
       page: "16",
       answer: "BLENDUNG",
       solution: "BLENDUNG",
-      fragment: null
+      fragment: "SCHRIFT"
     },
     13: {
       title: "Eine Postkarte nach Paris",
       page: "17",
       answer: "LABOURDAIRE",
       solution: "LABOURDAIRE",
-      fragment: null
+      fragment: "KORRESPONDENZ"
     },
     14: {
       title: "Die chiffrierte Postkarte",
       page: "18",
       answer: "HOLBORN SQ",
       solution: "Die Chiffre ist entschlüsselt.",
-      fragment: null
+      fragment: "ZENSUR"
     },
     15: {
       title: "Die Akte Jakob Mendel",
       page: "19",
       answer: "IRRTUM",
       solution: "IRRTUM",
-      fragment: null,
+      fragment: "STAAT",
       protocol: [
         {
           "heading": "I. Personalien",
@@ -412,7 +412,7 @@ window.MENDEL = {
       page: "20",
       answer: "MAGISCHES TELESKOP",
       solution: "MAGISCHES TELESKOP",
-      fragment: null,
+      fragment: "LICHT",
       glasses: {
         words: ["MAGISCHES", "TELESKOP"]
       }
@@ -422,7 +422,7 @@ window.MENDEL = {
       page: "21",
       answer: "DER HUND VON BASKERVILLE",
       solution: "Der Hund von Baskerville",
-      fragment: null,
+      fragment: "DER HUND VON BASKERVILLE",
       correspondence: {
         "letters": [
           {
@@ -458,7 +458,7 @@ window.MENDEL = {
             ],
             "closingBody": "Eines dieser Werke steht bei mir über allen anderen. Da Sie ja wissen, wie sehr ich an meine Lesergruppe gebunden bin, brauche ich Ihnen wohl nicht eigens zu sagen, welches ich meine. Meinen Namen bitte ich nicht zu nennen.",
             "closing": "In aller Verschwiegenheit",
-            "signature": "BN117",
+            "signature": "BN116",
             "role": ""
           }
         ],
@@ -477,7 +477,7 @@ window.MENDEL = {
       page: "22",
       answer: "MEMORIA",
       solution: "MEMORIA",
-      fragment: null,
+      fragment: "MELODIE",
       piano: {
         "melody": [
           78,
@@ -543,7 +543,7 @@ window.MENDEL = {
       page: "23",
       answer: "KAFFEELOS",
       solution: "KAFFEELOS",
-      fragment: null,
+      fragment: "SCHOCK",
       slider: {
         "size": 6,
         "exitRow": 2,
@@ -653,7 +653,7 @@ window.MENDEL = {
       page: "24",
       answer: "EINSAMKEIT",
       solution: "EINSAMKEIT",
-      fragment: null,
+      fragment: "EINSAMKEIT",
       differences: {
         "images": [
           "./assets/day20-before.svg",
@@ -703,7 +703,7 @@ window.MENDEL = {
       page: "25",
       answer: "VERBUNDEN",
       solution: "VERBUNDEN",
-      fragment: null,
+      fragment: "BILDBAND",
       memories: {
         "fragment": "VERBUNDEN",
         "pictures": [
@@ -748,14 +748,21 @@ window.MENDEL = {
       imageAlt: "Pagina · Linea · Verbum",
       answer: "LIEBE",
       solution: "LIEBE",
-      fragment: null
+      fragment: "EROTICA"
     },
     23: {
       title: "KaffeeDKT",
       answer: "KAFFEEDKT",
       solution: "KaffeeDKT",
-      fragment: null,
+      fragment: "KRONEN",
       dkt: true
+    },
+    24: {
+      title: "Mendels letztes Register",
+      answer: "REGISTER",
+      solution: "",
+      fragment: null,
+      lastRegister: true
     }
 
     // Weitere Tage hier ergänzen.
