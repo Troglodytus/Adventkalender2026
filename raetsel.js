@@ -657,44 +657,45 @@ window.MENDEL = {
       fragment: "EINSAMKEIT",
       differences: {
         "images": [
-          "./assets/day20-before.svg",
-          "./assets/day20-after.svg"
+          "./SperlOriginal.jpg",
+          "./SperlFake.jpg"
         ],
         "labels": [
-          "Vorher",
-          "Nachher"
+          "Original",
+          "Verändert"
         ],
         "fragment": "EINSAMKEIT",
+        "coordinateMode": "pixels",
         "spots": [
           {
-            "x": 23,
-            "y": 22,
-            "rx": 9,
-            "ry": 12
+            "x": 415,
+            "y": 415,
+            "rx": 25,
+            "ry": 25
           },
           {
-            "x": 76,
-            "y": 22,
-            "rx": 8,
-            "ry": 11
+            "x": 158,
+            "y": 405,
+            "rx": 25,
+            "ry": 25
           },
           {
-            "x": 43,
-            "y": 58,
-            "rx": 14,
-            "ry": 10
+            "x": 539,
+            "y": 304,
+            "rx": 25,
+            "ry": 25
           },
           {
-            "x": 70,
-            "y": 60,
-            "rx": 8,
-            "ry": 9
+            "x": 158,
+            "y": 155,
+            "rx": 25,
+            "ry": 25
           },
           {
-            "x": 81,
-            "y": 85,
-            "rx": 9,
-            "ry": 10
+            "x": 329,
+            "y": 194,
+            "rx": 25,
+            "ry": 25
           }
         ]
       }
