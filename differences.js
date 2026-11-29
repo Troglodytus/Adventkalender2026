@@ -44,7 +44,7 @@ function mount(root,config,options){
  function paint(){
   panels.forEach(({overlay,img},index)=>{
    overlay.replaceChildren();
-   found.forEach(i=>{const p=asPercent(config.spots[i],index,img.naturalWidth,img.naturalHeight,config.coordinateMode);if(!p)return;const mark=node("span","df-mark");mark.style.left=p.x+"%";mark.style.top=p.y+"%";mark.style.width=2*p.rx+"%";mark.style.height=2*p.ry+"%";overlay.append(mark);});
+   found.forEach(i=>{const p=asPercent(config.spots[i],index,img.naturalWidth,img.naturalHeight,config.coordinateMode);if(!p)return;const mark=node("span","df-mark");mark.style.left=p.x+"%";mark.style.top=p.y+"%";mark.style.width=3.4*p.rx+"%";mark.style.height=3.4*p.ry+"%";overlay.append(mark);});
   });
   const done=found.size===config.spots.length;board.classList.toggle("df-solved",done);status.textContent=found.size+" / "+config.spots.length+" Unterschiede gefunden";
  }

@@ -200,6 +200,7 @@
     $("piano-puzzle").hidden = !puzzle?.piano;
     $("slider-puzzle").hidden = !puzzle?.slider;
     $("differences-puzzle").hidden = !puzzle?.differences;
+    dialog.classList.toggle("differences-wide", !!puzzle?.differences);
     $("memories-puzzle").hidden = !puzzle?.memories;
     $("dkt-puzzle").hidden = !puzzle?.dkt;
     $("last-register-puzzle").hidden = !puzzle?.lastRegister;
@@ -408,7 +409,7 @@
 
   dialog.addEventListener("close", () => {
     if (stopInteractive) { stopInteractive(); stopInteractive = null; }
-    dialog.classList.remove("dkt-full", "last-register-wide");
+    dialog.classList.remove("dkt-full", "last-register-wide", "differences-wide");
     const button = calendar.querySelector(`[data-day="${active}"]`) || lastButton;
     button?.focus();
     active = null;
