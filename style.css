@@ -1065,3 +1065,29 @@ dialog::backdrop{
 .bc-help-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
 .bc-help-actions button{padding:10px 18px;border:1px solid #bba47b;border-radius:3px;background:#f4e8cc;color:#514636;font:.85rem system-ui,sans-serif;cursor:pointer}
 #book-help-yes{background:#315746;color:#fff9e6;border-color:#244737}
+
+/* Day 21: vertical album with sequential reveal and spaced letter cells. */
+.mm-sequential{gap:16px}
+.mm-sequential .mm-row{display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:12px;min-width:0}
+.mm-sequential .mm-label{text-align:center;margin:0;font:700 .75rem Georgia,serif;letter-spacing:.13em;color:#79643c}
+.mm-sequential .mm-photo,.mm-sequential .mm-row:nth-child(even) .mm-photo{position:relative;transform:none;padding:0;overflow:hidden;isolation:isolate;border:1px solid #c4af86;border-radius:3px;box-shadow:0 2px 6px #62492c33;transition:box-shadow .16s}
+.mm-sequential .mm-img{width:100%;height:auto;max-height:510px;aspect-ratio:auto;object-fit:contain;display:block;background:#302a23;transition:filter .45s}
+.mm-sequential .mm-locked .mm-img{filter:blur(25px) brightness(.32);transform:scale(1.1);pointer-events:none;user-select:none}
+.mm-lock{position:absolute;inset:0;display:grid;place-items:center;background:#17140f30;color:#f6ead0;font:italic 1rem Georgia,serif;text-shadow:0 2px 5px #000;pointer-events:none}
+.mm-sequential .mm-photo.mm-flash{animation:mm-red-flash .65s ease-out;border-color:#a32626}
+@keyframes mm-red-flash{0%,30%{box-shadow:0 0 0 4px #b51c2a,0 0 22px 10px #d92736b8}100%{box-shadow:0 2px 6px #62492c33}}
+.mm-intro{font:italic 1.05rem/1.5 Georgia,serif;color:#514636;text-align:center;margin:12px 0 0;padding:6px}
+.mm-intro-locked{opacity:.55}
+.mm-sequential .mm-fields{display:grid;gap:8px}
+.mm-sequential .mm-form{display:grid;justify-items:center;gap:9px}
+.mm-cells{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 13px;width:100%}
+.mm-word{display:flex;gap:3px;max-width:100%}
+.mm-cell{box-sizing:border-box;width:clamp(22px,6.3vw,34px);height:40px;min-width:0;padding:0;text-align:center;font:700 1rem Georgia,serif;color:#514636;background:#fffaf0;border:1px solid #b69a64;border-radius:3px;text-transform:uppercase}
+.mm-cell:focus{outline:2px solid #a68b58;outline-offset:1px}
+.mm-correct .mm-cell{background:#e2e9d9;border-color:#648166;color:#315746}
+.mm-wrong .mm-cell{border-color:#963d34}
+.mm-sequential .mm-feedback{text-align:center;margin:0;min-height:1em}
+.mm-country-hint{margin:4px 0 8px;padding:10px;background:#efe2c4;border:1px solid #b69a64;font:italic .92rem/1.45 Georgia,serif;color:#514636}
+.mm-locked{background:#d9cdb1}
+@media(max-width:390px){.mm-sequential .mm-row{padding:7px}.mm-word{gap:2px}.mm-cell{width:clamp(19px,6vw,28px);height:35px;font-size:.88rem}}
+@media(prefers-reduced-motion:reduce){.mm-sequential .mm-img{transition:none}.mm-sequential .mm-photo.mm-flash{animation:none;box-shadow:0 0 0 4px #b51c2a,0 0 20px #d92736b8}}

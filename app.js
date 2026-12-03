@@ -258,7 +258,7 @@
                           : puzzle.differences
                             ? window.MendelDifferences.mount($("differences-puzzle"), puzzle.differences, options)
                             : puzzle.memories
-                              ? window.MendelMemories.mount($("memories-puzzle"), puzzle.memories, options)
+                              ? window.MendelMemories.mount($("memories-puzzle"), puzzle.memories, {...options, storageKey: storageKey()+"-memories-v1"})
                               : puzzle.dkt
                                 ? window.MendelDKT.mount($("dkt-puzzle"), window.MendelDKTData, {...options, storageKey: storageKey()+"-dkt"})
                                 : window.MendelLastRegister.mount($("last-register-puzzle"), config, {...options, storageKey: storageKey()+"-last-register"});
@@ -519,7 +519,7 @@
   $("reset").addEventListener("click", () => {
     if (!dev || !confirm("Nur den Testfortschritt löschen?")) return;
     progress = {};
-    try { localStorage.removeItem(storageKey()+"-last-register"); } catch {}
+    try { localStorage.removeItem(storageKey()+"-last-register"); localStorage.removeItem(storageKey()+"-memories-v1"); } catch {}
     saveProgress();
     render();
   });

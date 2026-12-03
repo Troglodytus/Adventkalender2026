@@ -707,38 +707,52 @@ window.MENDEL = {
       solution: "VERBUNDEN",
       fragment: "BILDBAND",
       memories: {
-        "fragment": "VERBUNDEN",
         "pictures": [
           {
-            "image": "./assets/day21-01.svg",
-            "answer": "Paris"
+            "image": "./assets/Day21_01.jpeg",
+            "answer": "KRUMAU",
+            "intro": "Fangen wir mal leicht an."
           },
           {
-            "image": "./assets/day21-02.svg",
-            "answer": "Rom",
-            "aliases": [
-              "Rome",
-              "Roma"
-            ]
+            "image": "./assets/Day21_02.jpeg",
+            "answer": "FAROE"
           },
           {
-            "image": "./assets/day21-03.svg",
-            "answer": "Wien",
-            "aliases": [
-              "Vienna"
-            ]
+            "image": "./assets/Day21_03.jpeg",
+            "answer": "MANAROLA"
           },
           {
-            "image": "./assets/day21-04.svg",
-            "answer": "Venedig",
-            "aliases": [
-              "Venice",
-              "Venezia"
-            ]
+            "image": "./assets/Day21_04.jpeg",
+            "answer": "ZAKYNTHOS"
           },
           {
-            "image": "./assets/day21-05.svg",
-            "answer": "Pisa"
+            "image": "./assets/Day21_05.jpeg",
+            "answer": "HERAKLION",
+            "intro": "Jetzt wird es etwas kniffliger."
+          },
+          {
+            "image": "./assets/Day21_06.jpeg",
+            "answer": "PARIS"
+          },
+          {
+            "image": "./assets/Day21_07.jpeg",
+            "answer": "MOTOVUN"
+          },
+          {
+            "image": "./assets/Day21_08.jpeg",
+            "answer": "FAIRY GLEN",
+            "intro": "Bin gespannt ob du dich an die letzten hier noch erinnern kannst.",
+            "fallback": "SCHOTTLAND"
+          },
+          {
+            "image": "./assets/Day21_09.jpeg",
+            "answer": "DEN HAAG",
+            "fallback": "BELGIEN"
+          },
+          {
+            "image": "./assets/Day21_10.jpeg",
+            "answer": "SEIS",
+            "fallback": "ITALIEN"
           }
         ]
       }
