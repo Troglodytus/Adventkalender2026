@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#18372f">
   <meta name="robots" content="noindex,nofollow">
   <title>Mendelkalender 2026</title>
-  <link rel="stylesheet" href="./style.css?v=23">
-  <script src="./raetsel.js?v=29" defer></script>
+  <link rel="stylesheet" href="./style.css?v=24">
+  <script src="./raetsel.js?v=30" defer></script>
   <script src="./chess.js?v=1" defer></script>
   <script src="./magnet.js?v=2" defer></script>
   <script src="./catalog.js?v=3" defer></script>
@@ -24,7 +24,7 @@
   <script src="./dkt-data.js?v=1" defer></script>
   <script src="./dkt.js?v=1" defer></script>
   <script src="./last-register.js?v=4" defer></script>
-  <script src="./app.js?v=22" defer></script>
+  <script src="./app.js?v=23" defer></script>
 </head>
 <body>
   <main class="book">
@@ -112,6 +112,9 @@
       <section id="dkt-puzzle" hidden aria-label="KaffeeDKT"></section>
       <section id="last-register-puzzle" hidden aria-label="Mendels letztes Register"></section>
 
+      <div id="book-cipher-help" class="bc-help" hidden>
+        <button id="book-help-open" type="button" class="bc-help-button">Hilfe</button>
+      </div>
       <form id="answer-form" novalidate>
         <label id="answer-label" class="answer-label">Lösungswort</label>
         <div id="letters" class="letters" role="group" aria-labelledby="answer-label"></div>
@@ -125,6 +128,17 @@
       </section>
 
       <button id="back" class="back">Zurück zur Bibliothek</button>
+    </div>
+  </dialog>
+
+  <dialog id="book-help-dialog" aria-labelledby="book-help-heading">
+    <div class="bc-help-inner">
+      <h2 id="book-help-heading"></h2>
+      <p id="book-help-text" hidden></p>
+      <div class="bc-help-actions">
+        <button id="book-help-no" type="button"></button>
+        <button id="book-help-yes" type="button"></button>
+      </div>
     </div>
   </dialog>
 

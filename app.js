@@ -204,6 +204,7 @@
     $("memories-puzzle").hidden = !puzzle?.memories;
     $("dkt-puzzle").hidden = !puzzle?.dkt;
     $("last-register-puzzle").hidden = !puzzle?.lastRegister;
+    $("book-cipher-help").hidden = !puzzle?.bookCipherHelp;
     $("dkt-fragment").hidden = !puzzle?.dkt;
     $("dkt-fragment").textContent = puzzle?.dkt ? "Fragment: " + puzzle.fragment.charAt(0) + puzzle.fragment.slice(1).toLowerCase() : "";
     dialog.classList.toggle("last-register-wide", !!puzzle?.lastRegister);
@@ -408,11 +409,54 @@
   });
 
   dialog.addEventListener("close", () => {
+    if ($("book-help-dialog").open) $("book-help-dialog").close();
     if (stopInteractive) { stopInteractive(); stopInteractive = null; }
     dialog.classList.remove("dkt-full", "last-register-wide", "differences-wide");
     const button = calendar.querySelector(`[data-day="${active}"]`) || lastButton;
     button?.focus();
     active = null;
+  });
+
+  // Three-step optional hint for the physical book cipher on day 22.
+  const bookHelp = $("book-help-dialog");
+  const helpOpen = $("book-help-open");
+  const helpNo = $("book-help-no");
+  const helpYes = $("book-help-yes");
+  const helpText = $("book-help-text");
+  const hintStages = [
+    {heading:"Bist du dir sicher, dass du Hilfe willst?", no:"Nein", yes:"Ja"},
+    {heading:"Bitte bestätige, dass du ein Opfer bist.", no:"Abbrechen", yes:"Fortfahren"},
+    {heading:"Hilfestellung", text:"Hilfestellung: Pagina ist die Buchseite, Obiectum ist jeder einzelne fettgedruckte Buchtitel, Linea ist die Zeile dieses Titels und Verbum das Wort dieser Zeile (abgekürzte Worte oder freistehende Wortfetzen werden gezählt). Hier ein Exempel: Pagina 133, Obiectum 5, Linea 1, Verbum 3 ist Maus", yes:"Schließen"}
+  ];
+  let helpStage = 0;
+  function paintBookHelp(stage) {
+    helpStage = stage;
+    const hint = hintStages[stage];
+    $("book-help-heading").textContent = hint.heading;
+    helpText.hidden = !hint.text;
+    helpText.textContent = hint.text || "";
+    helpNo.hidden = !hint.no;
+    helpNo.textContent = hint.no || "";
+    helpYes.textContent = hint.yes;
+    (hint.no ? helpNo : helpYes).focus();
+  }
+  helpOpen.addEventListener("click", () => {
+    if (active !== 22 || !dialog.open) return;
+    bookHelp.showModal();
+    paintBookHelp(0);
+  });
+  helpNo.addEventListener("click", () => bookHelp.close());
+  helpYes.addEventListener("click", () => {
+    if (helpStage < hintStages.length - 1) paintBookHelp(helpStage + 1);
+    else bookHelp.close();
+  });
+  bookHelp.addEventListener("click", e => {
+    if (e.target === bookHelp) bookHelp.close();
+  });
+  bookHelp.addEventListener("close", () => {
+    helpText.textContent = "";
+    helpText.hidden = true;
+    if (dialog.open && active === 22) helpOpen.focus();
   });
 
   const devToggle = $("dev-toggle");

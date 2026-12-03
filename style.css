@@ -1053,3 +1053,15 @@ dialog::backdrop{
 .differences-wide .df-board{width:100%;box-sizing:border-box}
 .differences-wide .df-picture{width:100%;box-sizing:border-box}
 .differences-wide .df-image{width:100%;max-width:none;height:auto}
+
+/* Day 22: deliberately conspicuous help button and staged confirmation. */
+.bc-help{margin:18px auto 22px;text-align:center}
+.bc-help-button{padding:10px 32px;border:2px solid #9a5c37;border-radius:4px;background:#a34a3d;color:#fff9e6;font:700 1rem Georgia,serif;letter-spacing:.08em;cursor:pointer;box-shadow:0 2px 6px #70462d45}
+.bc-help-button:hover{background:#873a30}
+#book-help-dialog{width:min(90vw,450px);box-sizing:border-box}
+.bc-help-inner{padding:20px;border:1px solid var(--line);text-align:center}
+#book-help-heading{font:700 clamp(1.05rem,3vw,1.35rem)/1.4 Georgia,serif;color:#18372f;margin:6px 0 16px}
+#book-help-text{font:1rem/1.6 Georgia,serif;text-align:left;color:#514636;margin:12px 0 20px}
+.bc-help-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.bc-help-actions button{padding:10px 18px;border:1px solid #bba47b;border-radius:3px;background:#f4e8cc;color:#514636;font:.85rem system-ui,sans-serif;cursor:pointer}
+#book-help-yes{background:#315746;color:#fff9e6;border-color:#244737}
