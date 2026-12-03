@@ -711,37 +711,44 @@ window.MENDEL = {
           {
             "image": "./assets/Day21_01.jpeg",
             "answer": "KRUMAU",
-            "intro": "Fangen wir mal leicht an."
+            "intro": "Fangen wir mal leicht an.",
+            "fallback": "TSCHECHIEN"
           },
           {
             "image": "./assets/Day21_02.jpeg",
-            "answer": "FAROE"
+            "answer": "FAROE",
+            "fallback": "FAROE"
           },
           {
             "image": "./assets/Day21_03.jpeg",
-            "answer": "MANAROLA"
+            "answer": "MANAROLA",
+            "fallback": "ITALIEN"
           },
           {
             "image": "./assets/Day21_04.jpeg",
-            "answer": "ZAKYNTHOS"
+            "answer": "ZAKYNTHOS",
+            "fallback": "GRIECHENLAND"
           },
           {
             "image": "./assets/Day21_05.jpeg",
             "answer": "HERAKLION",
-            "intro": "Jetzt wird es etwas kniffliger."
+            "intro": "Jetzt wird es etwas kniffliger.",
+            "fallback": "GRIECHENLAND"
           },
           {
             "image": "./assets/Day21_06.jpeg",
-            "answer": "PARIS"
+            "answer": "PARIS",
+            "fallback": "FRANKREICH"
           },
           {
             "image": "./assets/Day21_07.jpeg",
-            "answer": "MOTOVUN"
+            "answer": "MOTOVUN",
+            "fallback": "KROATIEN",
+            "intro": "Bin gespannt ob du dich an die letzten hier noch erinnern kannst."
           },
           {
             "image": "./assets/Day21_08.jpeg",
             "answer": "FAIRY GLEN",
-            "intro": "Bin gespannt ob du dich an die letzten hier noch erinnern kannst.",
             "fallback": "SCHOTTLAND"
           },
           {
